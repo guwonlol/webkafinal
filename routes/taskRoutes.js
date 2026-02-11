@@ -1,13 +1,13 @@
 const express = require("express");
 const controller = require("../controllers/taskController");
 const auth = require("../middleware/authMiddleware");
-const role = require("../middleware/roleMiddleware");
 
 const router = express.Router();
 
-router.get("/", controller.getAll);
-router.post("/", auth, role("admin"), controller.create);
-router.put("/:id", auth, role("admin"), controller.update);
-router.delete("/:id", auth, role("admin"), controller.remove);
+router.get("/", auth, controller.getAll);
+router.post("/", auth, controller.create);
+router.put("/:id", auth, controller.update);
+router.patch("/:id/status", auth, controller.updateStatus);
+router.delete("/:id", auth, controller.remove);
 
 module.exports = router;

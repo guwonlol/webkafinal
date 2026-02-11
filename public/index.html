@@ -61,7 +61,6 @@
       background: #ff5252;
     }
 
-    /* Auth screens */
     .auth-screen {
       display: flex;
       justify-content: center;
@@ -145,7 +144,6 @@
       text-align: center;
     }
 
-    /* Main screen */
     .hidden {
       display: none !important;
     }
@@ -377,7 +375,6 @@
       }
     }
 
-    /* Modal Styles */
     .modal-overlay {
       position: fixed;
       top: 0;
@@ -528,7 +525,6 @@
 </head>
 <body>
 
-<!-- Modal Popup -->
 <div id="modalOverlay" class="modal-overlay hidden" onclick="if(event.target.id === 'modalOverlay') closeModal()">
   <div class="modal">
     <h2 id="modalTitle">Modal</h2>
@@ -541,7 +537,6 @@
   </div>
 </div>
 
-<!-- Auth Screen -->
 <div id="authScreen" class="auth-screen">
   <div class="auth-card">
     <h2 id="authTitle">Login</h2>
@@ -573,11 +568,10 @@
   </div>
 </div>
 
-<!-- Main Screen -->
 <div id="mainScreen" class="hidden">
   <div class="container">
     <div class="header">
-      <h1>📋 Task Manager</h1>
+      <h1>Task Manager</h1>
       <div class="user-info">
         <span>Welcome, <strong id="currentUsername"></strong></span>
         <button class="logout-btn" onclick="logout()">Logout</button>
@@ -585,7 +579,6 @@
     </div>
 
     <div class="content">
-      <!-- Tasks Section -->
       <div class="section">
         <h2>Tasks</h2>
         
@@ -645,7 +638,6 @@
         </ul>
       </div>
 
-      <!-- Categories Section -->
       <div class="section">
         <h2>Categories</h2>
         
@@ -658,10 +650,9 @@
           <li class="empty">No categories yet</li>
         </ul>
 
-        <!-- Admin Panel -->
         <div id="adminPanel" class="hidden">
           <div class="admin-section">
-            <h3>👨‍💼 Admin Panel</h3>
+            <h3>Admin Panel</h3>
             <button onclick="loadAllUsers()" style="width: 100%; margin-bottom: 10px;">View All Users</button>
             <div id="usersList"></div>
           </div>
@@ -677,7 +668,6 @@ let token = null;
 let isLoginMode = true;
 let modalCallback = null;
 
-// ===== Modal Functions =====
 function openModal({ title, text = '', contentHTML = '', onConfirm, confirmText = 'Confirm', isDanger = false }) {
   document.getElementById('modalTitle').textContent = title;
   document.getElementById('modalText').textContent = text;
@@ -694,7 +684,6 @@ function openModal({ title, text = '', contentHTML = '', onConfirm, confirmText 
   modalCallback = onConfirm;
   document.getElementById('modalOverlay').classList.remove('hidden');
   
-  // Set focus to cancel button for accessibility
   setTimeout(() => {
     document.getElementById('modalCancelBtn').focus();
   }, 100);
@@ -722,7 +711,6 @@ function executeModalAction() {
   closeModal();
 }
 
-// ===== Auth Functions =====
 function toggleAuthMode() {
   isLoginMode = !isLoginMode;
   const title = document.getElementById('authTitle');
@@ -835,7 +823,6 @@ function logout() {
   });
 }
 
-// ===== API Helper =====
 async function apiCall(url, method = 'GET', body = null) {
   const options = {
     method,
@@ -851,7 +838,6 @@ async function apiCall(url, method = 'GET', body = null) {
   return res;
 }
 
-// ===== Task Functions =====
 async function addTask() {
   const title = document.getElementById('taskTitle').value;
   const description = document.getElementById('taskDescription').value;
@@ -888,7 +874,6 @@ async function loadTasks() {
     const sort = document.getElementById('sortBy')?.value || '';
     const order = document.getElementById('sortOrder')?.value || 'desc';
     
-    // Fetch all tasks (no filtering in query)
     const res = await apiCall('/tasks');
     if (!res.ok) {
       console.error('Error loading tasks:', res.status);
@@ -898,7 +883,6 @@ async function loadTasks() {
     let tasks = await res.json();
     console.log('Tasks received:', tasks);
 
-    // Frontend filtering
     let filtered = tasks;
     if (status) {
       filtered = filtered.filter(t => t.status === status);
@@ -908,14 +892,12 @@ async function loadTasks() {
     }
     console.log('Filtered tasks:', filtered);
 
-    // Frontend sorting
     if (sort === 'priority') {
       filtered.sort((a, b) => b.priority - a.priority);
     } else if (sort === 'status') {
       const statusOrder = { 'pending': 1, 'in_progress': 2, 'completed': 3 };
       filtered.sort((a, b) => (statusOrder[a.status] || 0) - (statusOrder[b.status] || 0));
     } else {
-      // Default: sort by createdAt based on order dropdown
       filtered.sort((a, b) => {
         const aTime = new Date(a.createdAt || 0).getTime();
         const bTime = new Date(b.createdAt || 0).getTime();
@@ -1049,7 +1031,6 @@ async function deleteTask(taskId) {
   });
 }
 
-// ===== Category Functions =====
 async function addCategory() {
   const name = document.getElementById('categoryName').value;
 
@@ -1133,7 +1114,6 @@ async function deleteCategory(categoryId) {
   });
 }
 
-// ===== Admin Functions =====
 async function loadAllUsers() {
   const res = await apiCall('/auth/users');
   if (!res.ok) {
@@ -1160,7 +1140,6 @@ async function loadAllUsers() {
   });
 }
 
-// ===== Initialize =====
 document.addEventListener('DOMContentLoaded', () => {
   const savedToken = localStorage.getItem('token');
   const savedUser = localStorage.getItem('user');

@@ -1,9 +1,5 @@
 const Category = require("../models/Category");
 
-/*
-  GET /categories
-  Получить все категории (для админа — все, для пользователя — только свои)
-*/
 exports.getAll = async (req, res) => {
   try {
     const { id, role } = req.user;
@@ -26,11 +22,6 @@ exports.getAll = async (req, res) => {
   }
 };
 
-
-/*
-  GET /categories/my-categories
-  Получить только категории текущего пользователя
-*/
 exports.getUserCategories = async (req, res) => {
   try {
     const { id } = req.user;
@@ -46,11 +37,6 @@ exports.getUserCategories = async (req, res) => {
   }
 };
 
-
-/*
-  POST /categories
-  Создать новую категорию
-*/
 exports.create = async (req, res) => {
   try {
     if (!req.user) {
@@ -64,7 +50,6 @@ exports.create = async (req, res) => {
       return res.status(400).json({ error: "Category name required" });
     }
 
-    // Проверка на дубликат у текущего пользователя
     const existing = await Category.findOne({
       name: name.trim(),
       createdBy: id
@@ -90,12 +75,6 @@ exports.create = async (req, res) => {
   }
 };
 
-
-/*
-  DELETE /categories/:id
-  Удалить категорию
-  Админ может удалить любую, пользователь — только свою
-*/
 exports.remove = async (req, res) => {
   try {
     const { id: categoryId } = req.params;

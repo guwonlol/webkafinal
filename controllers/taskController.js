@@ -11,9 +11,7 @@ exports.getAll = async (req, res) => {
     if (role === "user") {
       query.userId = id;
     }
-    // Admin sees all tasks
 
-    // Применяем фильтры
     if (status) {
       query.status = status;
     }
